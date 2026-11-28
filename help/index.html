@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qkCableKit – User Guide</title>
+<style>
+  :root {
+    --paper: #eceff2;
+    --sheet: #f7f8fa;
+    --ink: #1b2430;
+    --soft: #4d5866;
+    --rule: #cfd5dc;
+    --copper: #b4652a;
+    --w-brown: #7a4a26;
+    --w-black: #22272e;
+    --w-grey: #868d96;
+    --w-blue: #2c6aad;
+    --w-green: #5f8f2f;
+    --w-yellow: #c9a227;
+    --jacket: #3a424d;
+    --code-bg: #e2e6eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #161b22;
+      --sheet: #1d232c;
+      --ink: #e6e9ed;
+      --soft: #a7b0bb;
+      --rule: #333c47;
+      --copper: #d98a4a;
+      --w-black: #c9ced5;
+      --jacket: #59626e;
+      --code-bg: #262e38;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  }
+  .page { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  header h1 {
+    font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.02em;
+    font-weight: 600; margin: 0 0 0.4rem;
+  }
+  header p.lead { font-size: 1.15rem; color: var(--soft); margin: 0 0 1.5rem; max-width: 36rem; }
+  .harness { width: 100%; height: auto; display: block; margin: 0.5rem 0 2.5rem; }
+  .harness a text { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .harness a:hover text, .harness a:focus text { fill: var(--copper); text-decoration: underline; }
+  .harness a:focus { outline: none; }
+  .harness a:focus-visible text { text-decoration: underline; }
+  section { margin-top: 3.2rem; }
+  h2 {
+    font-size: 1.65rem; line-height: 1.2; font-weight: 600; margin: 0 0 0.9rem;
+    padding-left: 0.85rem; border-left: 6px solid var(--wire, var(--copper));
+  }
+  h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; font-weight: 600; }
+  p, li { max-width: 40rem; }
+  a { color: var(--w-blue); }
+  @media (prefers-color-scheme: dark) { a { color: #7fb0e6; } }
+  a:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+  code, kbd {
+    font: 0.88em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 3px;
+  }
+  .ui { font-weight: 600; }
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin: 0.55rem 0; padding-left: 0.3rem; }
+  ol.steps li::marker { color: var(--copper); font-weight: 700; }
+  .note {
+    background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--copper);
+    padding: 0.8rem 1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0;
+  }
+  .note p { margin: 0.3rem 0; }
+  dl.settings { margin: 0.6rem 0 0; }
+  dl.settings dt { font-weight: 600; margin-top: 0.8rem; }
+  dl.settings dd { margin: 0.15rem 0 0 0; color: var(--soft); max-width: 40rem; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  .top { font-size: 0.9rem; margin-top: 1.2rem; }
+  footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.92rem; }
+  .toc-small { display: none; }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    header h1 { font-size: 2rem; }
+    .harness { margin-bottom: 1rem; }
+    .harness a { display: none; }
+    .toc-small { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin: 0 0 2rem; }
+    .toc-small a { padding: 0.25rem 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header id="top">
+  <h1>qkCableKit</h1>
+  <p class="lead">Cables, harnesses and wiring for Modo: real cable meshes from curves, cable physics that follows your animation, and build-up animations.</p>
+</header>
+
+<!-- The harness is the table of contents: one wire per chapter. -->
+<svg class="harness" viewBox="0 0 760 300" role="navigation" aria-label="Chapters">
+  <path d="M0 150 C 90 150, 150 140, 250 150" stroke="var(--jacket)" stroke-width="46" fill="none" stroke-linecap="butt"/>
+  <path d="M0 138 C 90 138, 150 128, 248 138" stroke="#ffffff" stroke-opacity="0.13" stroke-width="5" fill="none"/>
+  <ellipse cx="250" cy="150" rx="7" ry="23" fill="var(--paper)" stroke="var(--jacket)" stroke-width="3"/>
+  <g fill="none" stroke-width="9" stroke-linecap="round">
+    <path d="M252 135 C 330 135, 360 40, 470 40" stroke="var(--w-brown)"/>
+    <path d="M252 141 C 330 141, 370 88, 470 88" stroke="var(--w-black)"/>
+    <path d="M252 147 C 330 147, 380 136, 470 136" stroke="var(--w-grey)"/>
+    <path d="M252 153 C 330 153, 380 184, 470 184" stroke="var(--w-blue)"/>
+    <path d="M252 159 C 330 159, 370 232, 470 232" stroke="var(--w-green)"/>
+    <path d="M252 165 C 330 165, 360 280, 470 280" stroke="var(--w-yellow)"/>
+  </g>
+  <g stroke="var(--copper)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M470 37 l16 -3 M470 40 l17 0 M470 43 l16 3"/>
+    <path d="M470 85 l16 -3 M470 88 l17 0 M470 91 l16 3"/>
+    <path d="M470 133 l16 -3 M470 136 l17 0 M470 139 l16 3"/>
+    <path d="M470 181 l16 -3 M470 184 l17 0 M470 187 l16 3"/>
+    <path d="M470 229 l16 -3 M470 232 l17 0 M470 235 l16 3"/>
+    <path d="M470 277 l16 -3 M470 280 l17 0 M470 283 l16 3"/>
+  </g>
+  <a href="#install"><text x="500" y="45">Install</text></a>
+  <a href="#quick-start"><text x="500" y="93">Your first cable</text></a>
+  <a href="#samples"><text x="500" y="141">Sample scenes</text></a>
+  <a href="#geometry"><text x="500" y="189">Cable Geometry</text></a>
+  <a href="#sim"><text x="500" y="237">Cable Sim</text></a>
+  <a href="#grow"><text x="500" y="285">Cable Grow</text></a>
+</svg>
+<nav class="toc-small" aria-label="Chapters">
+  <a href="#install">Install</a>
+  <a href="#quick-start">Your first cable</a>
+  <a href="#samples">Sample scenes</a>
+  <a href="#geometry">Cable Geometry</a>
+  <a href="#sim">Cable Sim</a>
+  <a href="#grow">Cable Grow</a>
+  <a href="#troubleshooting">When something looks wrong</a>
+</nav>
+
+<p>The kit adds three mesh operations to Modo's mesh ops list, category <span class="ui">Curve</span>. They work on curves you draw and can be stacked:</p>
+<ul>
+  <li><strong>Cable Geometry</strong> turns curves into cable meshes: sheathed cables with wires fanning out of the mouth, stripped ends with stranded copper, bundles with cable ties.</li>
+  <li><strong>Cable Sim</strong> is cable physics: the ends are pinned to parts of your scene, the cable collides with geometry and follows the animation. Bake once, then scrub freely.</li>
+  <li><strong>Cable Grow</strong> grows curves along their length, branch by branch, for build-up animations.</li>
+</ul>
+<p>Typical stacks: <em>Cable Sim → Cable Geometry</em> or <em>Cable Grow → Cable Geometry</em>. Cable Geometry always sits on top.</p>
+<p>Every operation has a <span class="ui">Help</span> button and a <span class="ui">Sample Scenes</span> menu at the bottom of its properties.</p>
+
+<section id="install" style="--wire: var(--w-brown)">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Pick the package for your system: <code>qkCableKit_&lt;version&gt;_mac.lpk</code> (Apple Silicon and Intel), <code>_win.lpk</code> or <code>_linux.lpk</code>.</li>
+    <li>If an older version is installed, delete its <code>qkCableKit</code> folder from your kits folder first. On macOS it is <code>~/Library/Application Support/Luxology/Kits</code>, on Windows <code>%APPDATA%\Luxology\Kits</code>.</li>
+    <li>Drag the <code>.lpk</code> file into the Modo viewport and restart Modo.</li>
+  </ol>
+  <p>The kit needs the Python library numpy, which Modo does not include. The platform packages bring it along for Modo 17, so there is nothing else to install. If another installed kit already provides numpy, that copy is used and nothing is loaded twice.</p>
+  <div class="note">
+    <p><strong>Modo 16 and other combinations.</strong> If the packaged numpy does not match your Modo (Modo 16 uses Python 3.9), the kit asks to download the right version when you add an operation. You can also run <code>qk.cable.libs.install</code> in the command line. It downloads numpy 1.26.4 from pypi.org (one file of 15–20&nbsp;MB, checksum-verified) into the kit. Restart Modo afterwards. Without internet access, download the wheel named in the Event Log by hand, put it next to the kit folder and run the command again.</p>
+  </div>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="quick-start" style="--wire: var(--w-black)">
+  <h2>Your first cable</h2>
+  <p>Yes, you draw the curves first. The operation turns whatever curves are in the mesh into cables, and updates live when you edit them.</p>
+  <ol class="steps">
+    <li>Create a new mesh item and draw a curve with Modo's <span class="ui">Curve</span> tool (any curve type works: Curve, Bezier, B-Spline, or a polyline).</li>
+    <li>Select the mesh item.</li>
+    <li>In the mesh ops list choose <span class="ui">Add Operator ▸ Curve ▸ Cable Geometry</span>, or type <code>qk.cablegeo.add</code> in the command line.</li>
+    <li>Select the Cable Geometry operation and set <span class="ui">Radius</span>.</li>
+  </ol>
+  <div class="note">
+    <p><strong>Cables have real-world size.</strong> The default radius is 3&nbsp;mm. If your curve is a metre long, the cable is a thin line in the viewport, especially in wireframe. Zoom in or raise Radius.</p>
+  </div>
+  <h3>A sheathed cable with wires</h3>
+  <ol class="steps">
+    <li>Draw the sheath as one curve.</li>
+    <li>Draw each wire as its own curve, starting exactly at the end point of the sheath (continue from that vertex or snap onto it).</li>
+    <li>On Cable Geometry set <span class="ui">Wire Radius</span>, for example 1.5&nbsp;mm. The sheath keeps <span class="ui">Radius</span>.</li>
+  </ol>
+  <p>The wires now come out of a hollow mouth and fan out. Turn on <span class="ui">Strip Ends</span> for bare copper at the free ends. Wires can also branch off the middle of a curve.</p>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="samples" style="--wire: var(--w-grey)">
+  <h2>Sample scenes</h2>
+  <p>Open them from the <span class="ui">Sample Scenes</span> menu at the bottom of any operation, or from the <code>samples</code> folder inside the kit. They are saved with Modo 17.1.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Scene</th><th>Shows</th><th>Try</th></tr></thead>
+    <tbody>
+      <tr><td>First Cable</td><td>One curve, Cable Geometry, stripped ends.</td><td>Edit the curve; change Radius, Sides, Output.</td></tr>
+      <tr><td>Sheath With Wires</td><td>A sheath with three wires built with Wire Radius, no radius map; individual strands at the ends.</td><td>Move a wire's points; set Strand Detail to Coarse.</td></tr>
+      <tr><td>Cable Sim</td><td>A cable between two clamps; one clamp is animated.</td><td>Select <span class="ui">Cable Sim</span>, press <span class="ui">Simulate</span>, then scrub to frame 48.</td></tr>
+      <tr><td>Cable Grow</td><td>A small harness with side branches grows out over 72 frames.</td><td>Scrub the timeline; change Min Tip Length.</td></tr>
+      <tr><td>Bundle With Ties</td><td>One guide curve, four cables, cable ties, four leads at the end.</td><td>Change Bundle Count, Bundle Twist, Tie Spacing.</td></tr>
+      <tr><td>Profiles</td><td>Five cables side by side: Flat Oval, Rectangle, Twin, Ribbon and a Custom profile from a tagged face polygon, all stripped.</td><td>Change Aspect, Conductors, Rotation; set Output to Catmull-Clark.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The Cable Sim scene comes without a bake on purpose: the bake is written next to the scene. Use <span class="ui">File ▸ Save As</span> to a folder of your own first if you want to keep it.</p>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="geometry" style="--wire: var(--w-blue)">
+  <h2>Cable Geometry</h2>
+  <p>Turns curves, or the polylines of Cable Sim and Cable Grow, into cable meshes. It recognises the structure from the drawing: where curves meet and which ones are thinner.</p>
+  <dl class="settings">
+    <dt>Radius, Wire Radius, Radius Map</dt>
+    <dd>Radius applies to every curve. Wire Radius gives curves that branch off another curve their own radius, so a sheath with wires needs no vertex map. For full control use a weight map named <code>cable_radius</code> with the radius in millimetres; a map always wins over both channels.</dd>
+    <dt>Subdivide, Curve Segments, Sides</dt>
+    <dd>Subdivide <span class="ui">Auto</span> gives drawn curves as many rings as their bends need. Polylines from Cable Sim or Cable Grow stay at x1, their density comes from Output Detail. Choose a fixed value for animated drawn curves when you need motion blur.</dd>
+    <dt>Wall Thickness, Insert Depth, Fan Length</dt>
+    <dd>Shape the sheath's mouth and how far the wires take to fan out. <span class="ui">Assign Slots</span> sorts the wires by exit angle so nothing crosses.</dd>
+    <dt>Strip Ends, Strip Length, Strand Detail</dt>
+    <dd>Bare copper at free ends: one conductor tube (Coarse) or individual strands (Tubes, 7, 19 or 37 strands with lay length, jitter and splay).</dd>
+    <dt>Output</dt>
+    <dd>Faces, Subdivision or Catmull-Clark. The radius is compensated so a subdivided cable keeps its size. Point and polygon counts stay fixed over time.</dd>
+  </dl>
+  <h3>Profiles</h3>
+  <p>Single cables can have other cross-sections than round. Choose a <span class="ui">Profile</span>:</p>
+  <ul>
+    <li><strong>Flat Oval</strong> and <strong>Rectangle</strong> (with <span class="ui">Corner</span>): <span class="ui">Aspect</span> sets width divided by height.</li>
+    <li><strong>Twin</strong>: two joined round lobes, like speaker cable.</li>
+    <li><strong>Ribbon</strong>: a row of lobes, like ribbon cable; <span class="ui">Conductors</span> sets how many.</li>
+    <li><strong>Custom</strong>: draw one face polygon in the same mesh, in the XY plane around the origin (the cable runs through the origin), and give it the part tag <code>qk_profile</code>. It is input only and does not show in the result.</li>
+  </ul>
+  <p><span class="ui">Radius</span> is half the height of the profile, so radius maps, the simulated radius and Wire Radius scale it as a whole. The height points along the Up Vector: a flat cable lies flat. <span class="ui">Rotation</span> 90 stands it on its edge. Behind Cable Sim the profile follows the simulated twist.</p>
+  <p>Bevels, the mouth of a stripped insulation and subdivision follow the outline exactly; stripped ends show one conductor per lobe or a row of conductors. Sheaths with wires and bundles stay round for now, and the Event Log says so.</p>
+  <div class="note">
+    <p><strong>Simulation.</strong> Cable Sim still treats every cable as round: a flat cable looks flat but bends like a round one, and collides like one.</p>
+  </div>
+  <h3>Bundles and cable ties</h3>
+  <p>One guide curve, several cables around it, ties on top, without a simulation.</p>
+  <ol class="steps">
+    <li>Draw one guide curve per loom. Its radius is the radius of one cable.</li>
+    <li>Set <span class="ui">Bundle Count</span>. Up to six cables pack as a ring, seven and more in hexagonal layers.</li>
+    <li><span class="ui">Bundle Twist</span> lays the pack around the guide in degrees per metre.</li>
+    <li>Optional leads: draw short curves starting at an end of the guide. With <span class="ui">Connect Leads</span> each cable leaves the bundle and continues into one lead as one continuous tube.</li>
+  </ol>
+  <p>Ties are installed every <span class="ui">Tie Spacing</span>. <span class="ui">Tie Offset</span> slides the whole row, <span class="ui">Tie Tail</span> sets how far the trimmed tail sticks out, and <span class="ui">Tie Auto Length</span> lets the strap grow around thick bundles. Your own tie: model it around the origin with the cable along +Z, put it into the same mesh and give it the part tag <code>qk_tie</code>.</p>
+  <div class="note">
+    <p><strong>Bundles and sheathed cables do not mix in one mesh.</strong> With Bundle Count 1 or more, every curve is a guide and curves meeting at an end become leads, so no sheath with wires is built. Keep looms and sheathed cables in separate mesh items.</p>
+  </div>
+  <h3>Material tags</h3>
+  <p>Every element gets its own material tag so it can be shaded separately: the curve's own material for sheath and wires, <code>‹sheath› Core 1, 2…</code> for wires that share the sheath's material, <code>‹guide› Cable 1, 2…</code> for bundle cables (or the names in <span class="ui">Cable Materials</span>), <code>Copper</code> for bare conductors and <code>ZipTie</code> for ties. A lead with its own material colours its whole cable.</p>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="sim" style="--wire: var(--w-green)">
+  <h2>Cable Sim</h2>
+  <ol class="steps">
+    <li>Go to a frame where the cable lies relaxed. This is the <span class="ui">Rest Frame</span>.</li>
+    <li>Draw the cable in its own mesh item. Let both ends run into the clamp or connector they belong to. Draw it as long as the real cable, with the slack it needs: the simulation keeps the length.</li>
+    <li>Select the mesh and add Cable Sim (<code>qk.cable.add</code>).</li>
+    <li>Set <span class="ui">Start Frame</span>, <span class="ui">End Frame</span>, <span class="ui">Rest Frame</span>, <span class="ui">Radius</span> and a <span class="ui">Material Preset</span>.</li>
+    <li>Select the operation and press <span class="ui">Simulate</span>. Then scrub the timeline.</li>
+    <li>Add Cable Geometry on top for the mesh.</li>
+  </ol>
+  <p><span class="ui">Check Pins</span> reports which part each cable end is pinned to without simulating. Pins are found automatically; in busy scenes select the operation together with the wanted parts and press <span class="ui">Pin Items From Selection</span>. Every mesh within reach of the cable is a collider.</p>
+  <dl class="settings">
+    <dt>Speed and quality</dt>
+    <dd>Enter the real cable radius. <span class="ui">Quality Normal</span> is about four times faster than Fine. <span class="ui">Sim Radius Scale</span> (200–400&nbsp;%) bakes with a thicker cable for speed while the output keeps the real radius.</dd>
+    <dt>Driving from a rig</dt>
+    <dd>Set Input to Driver Value and link a channel onto Driver Value in the Schematic. The channel must change in one direction only between Start and End Frame.</dd>
+    <dt>Growth</dt>
+    <dd>Grows the simulated cable by trimming the baked result, without simulating again. Use it instead of Cable Grow for simulated cables: Cable Grow cannot feed Cable Sim.</dd>
+    <dt>Caches</dt>
+    <dd>The bake is stored next to the saved scene in a <code>cablesim</code> folder. After moving a scene to another computer, select the operation and press <span class="ui">Relink Cache</span> once.</dd>
+  </dl>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="grow" style="--wire: var(--w-yellow)">
+  <h2>Cable Grow</h2>
+  <p>Grows drawn curves along their length; branches start when the growth reaches them. Animate <span class="ui">Growth</span> from 0 to 100&nbsp;%.</p>
+  <dl class="settings">
+    <dt>Timing, Branch Delay, Trail</dt>
+    <dd>Shape the order in which branches grow and let the tail follow the head.</dd>
+    <dt>Min Tip Length</dt>
+    <dd>Keeps a short stub of every branch visible (about one cable diameter), so Cable Geometry can build the junctions while growing. The stubs ride along on the growing tip.</dd>
+    <dt>Pass Maps</dt>
+    <dd>Carries vertex maps such as <code>cable_radius</code> onto the grown curves.</dd>
+  </dl>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<section id="troubleshooting" style="--wire: var(--copper)">
+  <h2>When something looks wrong</h2>
+  <p>Select Cable Geometry and run <code>qk.cablegeo.check</code> (<span class="ui">Check Geometry</span>). It writes to the Event Log how every curve was built, for example <em>sheath, mouth at the end with 3 wires</em> or <em>single tube</em>, plus warnings.</p>
+  <dl class="settings">
+    <dt>Nothing seems to happen</dt>
+    <dd>The cable is probably just thin: 3&nbsp;mm by default. Zoom in or raise Radius. Check that the curves are in the same mesh item as the operation.</dd>
+    <dt>The Event Log says numpy is missing</dt>
+    <dd>Answer <span class="ui">Yes</span> when the kit offers to install it, or run <code>qk.cable.libs.install</code>, then restart Modo.</dd>
+    <dt>Wires do not come out of the sheath</dt>
+    <dd>Set Bundle Count to 0. Make sure each wire starts exactly at the sheath's end point and that wires are thinner than the sheath (Wire Radius or the <code>cable_radius</code> map). Check Geometry reports <em>single tube</em> for curves it could not connect.</dd>
+    <dt>Strip Ends is on, but no copper shows</dt>
+    <dd>Stripped ends refine themselves, so this only happens on very coarse curves; the Event Log then names the path. Raise Strip Length or Subdivide.</dd>
+    <dt>The cable looks faceted at bends</dt>
+    <dd>Set Subdivide to Auto or a higher value. For Cable Sim output raise Output Detail instead.</dd>
+    <dt>The simulated cable is a straight line</dt>
+    <dd>It was drawn exactly as long as the distance between its ends. Draw it longer, with the slack the real cable has.</dd>
+    <dt>Reporting a problem</dt>
+    <dd>Please include your Modo version, operating system, the lines of the Event Log starting with <code>[qkCable</code>, and if Modo crashed its crash report.</dd>
+  </dl>
+  <h3>Commands</h3>
+  <div class="table-wrap">
+  <table>
+    <tbody>
+      <tr><td><code>qk.cablegeo.add</code></td><td>Add Cable Geometry to the selected mesh.</td></tr>
+      <tr><td><code>qk.cable.add</code></td><td>Add Cable Sim to the selected mesh.</td></tr>
+      <tr><td><code>qk.cable.simulate</code></td><td>Bake the selected Cable Sim.</td></tr>
+      <tr><td><code>qk.cable.checkPins</code></td><td>Report the pin of every cable end without simulating.</td></tr>
+      <tr><td><code>qk.cablegeo.check</code></td><td>Report how the cables were built.</td></tr>
+      <tr><td><code>qk.cable.openSample</code></td><td>Open a sample scene.</td></tr>
+      <tr><td><code>qk.cable.help</code></td><td>Open this guide.</td></tr>
+      <tr><td><code>qk.cable.libs.install</code></td><td>Download numpy when the package has none for your Modo.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="top"><a href="#top">Back to the top</a></p>
+</section>
+
+<footer>
+  <p>qkCableKit 1.9.0 for Modo 17 (macOS, Windows, Linux). MIT licensed. Thanks to Taz (Yoshiaki Tazaki): reading Modo curves from Python follows his <a href="https://github.com/tazee/CurveToPolyline">CurveToPolyline</a> plug-in.</p>
+</footer>
+
+</div>
+</body>
+</html>
